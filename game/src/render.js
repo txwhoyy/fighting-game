@@ -322,26 +322,25 @@ function drawKickLeg(ctx, fighter, def, w, bodyH) {
 }
 
 function drawKnockedOut(ctx, def, w, h) {
-  ctx.translate(0, -h);
-  ctx.rotate(0.12);
-  // Lying flat: body horizontal.
+  // Lying flat on the floor: the body is horizontal, head on the ground.
+  ctx.rotate(0.06);
   ctx.fillStyle = def.dark;
-  roundRect(ctx, -w * 0.9, -14, w * 1.8, 26, 12);
+  roundRect(ctx, -w * 0.9, -24, w * 1.8, 24, 11);
   ctx.fill();
   ctx.fillStyle = def.color;
-  roundRect(ctx, -w * 0.9, -14, w * 0.7, 26, 12);
+  roundRect(ctx, -w * 0.9, -24, w * 0.7, 24, 11);
   ctx.fill();
   ctx.fillStyle = '#f2c9a0';
   ctx.beginPath();
-  ctx.arc(-w * 1.05, -6, 17, 0, Math.PI * 2);
+  ctx.arc(-w * 1.05, -12, 16, 0, Math.PI * 2);
   ctx.fill();
   ctx.strokeStyle = '#1a1a1a';
   ctx.lineWidth = 2.5;
   ctx.beginPath();
-  ctx.moveTo(-w * 1.05 - 7, -12);
-  ctx.lineTo(-w * 1.05 + 3, -2);
-  ctx.moveTo(-w * 1.05 + 3, -12);
-  ctx.lineTo(-w * 1.05 - 7, -2);
+  ctx.moveTo(-w * 1.05 - 7, -18);
+  ctx.lineTo(-w * 1.05 + 3, -6);
+  ctx.moveTo(-w * 1.05 + 3, -18);
+  ctx.lineTo(-w * 1.05 - 7, -6);
   ctx.stroke();
 }
 

@@ -276,7 +276,9 @@ export class Game {
   update() {
     const input = this.input;
     if (this.phase === PHASES.TITLE) {
-      if (input.startPressed()) {
+      // Attract mode (?auto=1) starts the match on its own so the game
+      // plays itself for a demo or a screenshot, no key press needed.
+      if (this.auto || input.startPressed()) {
         this.sound.unlock();
         this.startMatch();
       }
